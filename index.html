@@ -3,58 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Piedra Papel o Tijeras</title>
+  <title>Cachipún Play</title>
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
   <main class="contenedor">
-    <section class="encabezado">
-      <h1>Piedra, Papel o Tijeras</h1>
-      <p>
+    <section class="tablero" aria-labelledby="titulo-juego">
+      <header class="barra-superior">
+        <h1 id="titulo-juego">Cachipún Play</h1>
+        <button class="boton-reset" type="button">Reset</button>
+      </header>
+
+      <p class="instrucciones">
         Elige una opción para jugar contra la computadora. Completa la lógica en
-        Javascript para mostrar las elecciones y el resultado de cada partida.
+        Javascript para mostrar elecciones, puntaje y resultado.
       </p>
-    </section>
 
-    <section class="panel-juego" aria-labelledby="opciones-titulo">
-      <h2 id="opciones-titulo">Elige tu jugada</h2>
+      <section class="jugador" aria-label="Datos del jugador">
+        <label for="nombre-jugador">Player Name</label>
+        <input id="nombre-jugador" type="text" value="Jugador">
+      </section>
 
-      <div class="opciones" role="group" aria-label="Opciones de juego">
-        <button class="boton-jugada" type="button" data-jugada="piedra">
-          Piedra
-        </button>
-        <button class="boton-jugada" type="button" data-jugada="papel">
-          Papel
-        </button>
-        <button class="boton-jugada" type="button" data-jugada="tijeras">
-          Tijeras
-        </button>
-      </div>
-    </section>
-
-    <section class="panel-resultado" aria-labelledby="resultado-titulo">
-      <h2 id="resultado-titulo">Resultado de la partida</h2>
-
-      <div class="resultado-grid">
-        <article class="resultado-item">
-          <h3>Elección del jugador</h3>
-          <p id="jugada-jugador">Pendiente</p>
+      <section class="marcador" aria-label="Marcador de la partida">
+        <article class="tarjeta-marcador">
+          <h2>Jugador</h2>
+          <p id="puntaje-jugador">0</p>
         </article>
 
-        <article class="resultado-item">
-          <h3>Elección de la computadora</h3>
-          <p id="jugada-computadora">Pendiente</p>
+        <article class="tarjeta-marcador">
+          <h2>CPU</h2>
+          <p id="puntaje-computadora">0</p>
         </article>
+      </section>
 
-        <article class="resultado-item resultado-final">
-          <h3>Resultado</h3>
-          <p id="resultado">Presiona un botón para comenzar.</p>
-        </article>
-      </div>
-    </section>
+      <section class="zona-juego" aria-labelledby="opciones-titulo">
+        <h2 id="opciones-titulo">Action Zone</h2>
 
-    <section class="desafios-extra" aria-labelledby="desafios-titulo">
-      <h2 id="desafios-titulo">Desafíos Extra</h2>
+        <div class="opciones" role="group" aria-label="Opciones de juego">
+          <button class="boton-jugada boton-piedra" type="button" data-jugada="piedra">
+            <span class="icono-jugada" aria-hidden="true">◆</span>
+            <span>Piedra</span>
+          </button>
+
+          <button class="boton-jugada boton-papel" type="button" data-jugada="papel">
+            <span class="icono-jugada" aria-hidden="true">▣</span>
+            <span>Papel</span>
+          </button>
+
+          <button class="boton-jugada boton-tijeras" type="button" data-jugada="tijeras">
+            <span class="icono-jugada" aria-hidden="true">✂</span>
+            <span>Tijeras</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel-resultado" aria-labelledby="resultado-titulo">
+        <h2 id="resultado-titulo">Resultado de la partida</h2>
+
+        <div class="resultado-grid">
+          <article class="resultado-item">
+            <h3>Jugador</h3>
+            <p id="jugada-jugador">Pendiente</p>
+          </article>
+
+          <article class="resultado-item">
+            <h3>Computadora</h3>
+            <p id="jugada-computadora">Pendiente</p>
+          </article>
+
+          <article class="resultado-item resultado-final">
+            <h3>Resultado</h3>
+            <p id="resultado">Elige tu movimiento para comenzar.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="desafios-extra" aria-labelledby="desafios-titulo">
+        <h2 id="desafios-titulo">Desafíos Extra</h2>
+      </section>
     </section>
   </main>
 

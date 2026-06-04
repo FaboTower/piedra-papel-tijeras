@@ -1,12 +1,17 @@
 :root {
-  --color-fondo: #f4f7fb;
-  --color-superficie: #ffffff;
-  --color-principal: #2563eb;
-  --color-principal-oscuro: #1d4ed8;
-  --color-texto: #1f2937;
-  --color-texto-suave: #6b7280;
-  --color-borde: #dbe3ef;
-  --sombra-suave: 0 12px 30px rgba(31, 41, 55, 0.08);
+  --color-fondo: #0a1020;
+  --color-tablero: #0f172a;
+  --color-panel: #1e293b;
+  --color-panel-claro: #263247;
+  --color-borde: #334155;
+  --color-texto: #f8fafc;
+  --color-texto-suave: #b6c2d6;
+  --color-acento: #7dd3fc;
+  --color-piedra: #7dd3fc;
+  --color-papel: #facc15;
+  --color-tijeras: #fca5a5;
+  --color-sombra: #030712;
+  --radio: 8px;
 }
 
 * {
@@ -15,77 +20,206 @@
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
   color: var(--color-texto);
-  background: var(--color-fondo);
+  background:
+    radial-gradient(circle at top, rgba(125, 211, 252, 0.2), transparent 34rem),
+    var(--color-fondo);
 }
 
-/* Contenedor principal: limita el ancho para que el contenido sea facil de leer. */
+/* Contenedor principal: centra el tablero y evita que toque los bordes. */
 .contenedor {
-  width: min(92%, 900px);
+  width: min(94%, 760px);
   margin: 0 auto;
-  padding: 40px 0;
+  padding: 24px 0;
 }
 
-.encabezado {
-  margin-bottom: 24px;
-  text-align: center;
+.tablero {
+  min-height: calc(100vh - 48px);
+  padding: 24px;
+  background: linear-gradient(180deg, #0b1224 0%, var(--color-tablero) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  border-radius: var(--radio);
+  box-shadow: 0 18px 50px rgba(3, 7, 18, 0.45);
 }
 
-.encabezado h1 {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 5vw, 3rem);
+.barra-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(148, 163, 184, 0.22);
 }
 
-.encabezado p {
-  max-width: 640px;
-  margin: 0 auto;
+.barra-superior h1 {
+  margin: 0;
+  color: var(--color-acento);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  text-transform: uppercase;
+}
+
+.boton-reset {
+  padding: 8px 12px;
+  color: var(--color-acento);
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+}
+
+.boton-reset:hover,
+.boton-reset:focus {
+  border-color: rgba(125, 211, 252, 0.45);
+  outline: none;
+}
+
+.instrucciones {
+  max-width: 620px;
+  margin: 18px 0 22px;
   color: var(--color-texto-suave);
   line-height: 1.6;
 }
 
-.panel-juego,
-.panel-resultado,
-.desafios-extra {
-  padding: 24px;
-  margin-bottom: 20px;
-  background: var(--color-superficie);
+.jugador {
+  margin-bottom: 28px;
+}
+
+.jugador label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.jugador input {
+  width: 100%;
+  padding: 14px 16px;
+  color: var(--color-texto);
+  font: inherit;
+  background: #0b1224;
   border: 1px solid var(--color-borde);
-  border-radius: 8px;
-  box-shadow: var(--sombra-suave);
+  border-radius: var(--radio);
 }
 
-h2 {
-  margin-top: 0;
-  font-size: 1.4rem;
+.jugador input:focus {
+  border-color: var(--color-acento);
+  outline: 3px solid rgba(125, 211, 252, 0.15);
 }
 
-/* Los botones usan flex para acomodarse bien en pantallas grandes y pequenas. */
+.marcador {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.tarjeta-marcador {
+  padding: 20px;
+  text-align: center;
+  background: var(--color-panel);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: var(--radio);
+  box-shadow: 8px 8px 0 rgba(30, 41, 59, 0.65);
+}
+
+.tarjeta-marcador h2,
+.resultado-item h3 {
+  margin: 0 0 8px;
+  color: var(--color-acento);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.tarjeta-marcador:nth-child(2) h2 {
+  color: var(--color-tijeras);
+}
+
+.tarjeta-marcador p {
+  margin: 0;
+  font-size: clamp(2.4rem, 9vw, 4rem);
+  font-weight: 700;
+}
+
+.zona-juego {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.zona-juego h2,
+.panel-resultado h2,
+.desafios-extra h2 {
+  margin: 0 0 18px;
+  font-size: 1.35rem;
+}
+
+.zona-juego h2::after {
+  display: block;
+  width: 52px;
+  height: 4px;
+  margin: 6px auto 0;
+  content: "";
+  background: var(--color-acento);
+  border-radius: 999px;
+}
+
+/* Los botones son grandes para que la decision principal sea clara. */
 .opciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(130px, 1fr));
+  gap: 18px;
 }
 
 .boton-jugada {
-  flex: 1 1 160px;
-  padding: 14px 18px;
-  font-size: 1rem;
+  min-height: 132px;
+  padding: 16px;
+  color: #111827;
+  font: inherit;
   font-weight: 700;
-  color: #ffffff;
+  text-transform: uppercase;
   cursor: pointer;
-  background: var(--color-principal);
-  border: none;
-  border-radius: 8px;
+  border: 3px solid rgba(15, 23, 42, 0.6);
+  border-radius: var(--radio);
+  box-shadow: 0 6px 0 rgba(3, 7, 18, 0.65);
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.boton-jugada:hover {
-  background: var(--color-principal-oscuro);
-}
-
+.boton-jugada:hover,
 .boton-jugada:focus {
-  outline: 3px solid rgba(37, 99, 235, 0.35);
-  outline-offset: 3px;
+  outline: none;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 rgba(3, 7, 18, 0.65);
+}
+
+.boton-piedra {
+  background: var(--color-piedra);
+}
+
+.boton-papel {
+  background: var(--color-papel);
+}
+
+.boton-tijeras {
+  background: var(--color-tijeras);
+}
+
+.icono-jugada {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.panel-resultado,
+.desafios-extra {
+  padding: 18px;
+  margin-bottom: 20px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
 }
 
 .resultado-grid {
@@ -95,43 +229,61 @@ h2 {
 }
 
 .resultado-item {
-  padding: 18px;
+  min-height: 94px;
+  padding: 16px;
   border: 1px solid var(--color-borde);
-  border-radius: 8px;
-  background: #f9fbff;
-}
-
-.resultado-item h3 {
-  margin: 0 0 8px;
-  font-size: 1rem;
+  border-radius: var(--radio);
+  background: var(--color-panel-claro);
 }
 
 .resultado-item p {
   margin: 0;
-  color: var(--color-texto-suave);
+  color: var(--color-texto);
+  line-height: 1.4;
 }
 
 .resultado-final {
-  border-color: var(--color-principal);
+  border-color: rgba(125, 211, 252, 0.55);
 }
 
 .desafios-extra {
   min-height: 120px;
 }
 
-/* Ajustes responsive para que las tarjetas se apilen en celulares. */
+/* Ajustes responsive para que el juego sea comodo en celulares. */
 @media (max-width: 700px) {
   .contenedor {
-    padding: 24px 0;
+    width: min(94%, 480px);
+    padding: 14px 0;
   }
 
-  .panel-juego,
-  .panel-resultado,
-  .desafios-extra {
+  .tablero {
+    min-height: calc(100vh - 28px);
     padding: 18px;
   }
 
+  .barra-superior {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .marcador,
+  .opciones,
   .resultado-grid {
     grid-template-columns: 1fr;
+  }
+
+  .boton-jugada {
+    min-height: 104px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 860px) {
+  .resultado-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resultado-final {
+    grid-column: 1 / -1;
   }
 }

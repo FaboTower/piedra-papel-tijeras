@@ -1,8 +1,12 @@
 // Elementos principales del DOM.
 const botonesJugada = document.querySelectorAll(".boton-jugada");
+const botonReset = document.querySelector(".boton-reset");
+const inputNombreJugador = document.querySelector("#nombre-jugador");
 const textoJugadaJugador = document.querySelector("#jugada-jugador");
 const textoJugadaComputadora = document.querySelector("#jugada-computadora");
 const textoResultado = document.querySelector("#resultado");
+const textoPuntajeJugador = document.querySelector("#puntaje-jugador");
+const textoPuntajeComputadora = document.querySelector("#puntaje-computadora");
 
 // Opciones disponibles para el juego.
 const opciones = ["piedra", "papel", "tijeras"];
